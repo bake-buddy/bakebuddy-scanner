@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a4a21">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>BakeBuddy Skaner</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>BakeBuddy Skaner</h1>
+    <span id="counter"></span>
+  </header>
+
+  <main>
+    <section id="view-list">
+      <button id="btn-scan" class="primary big">Skanuj kod</button>
+      <form id="manual-form">
+        <input id="manual-ean" inputmode="numeric" autocomplete="off" placeholder="Wpisz kod ręcznie">
+        <button>Dodaj</button>
+      </form>
+      <ul id="list"></ul>
+      <p id="empty">Brak zeskanowanych produktów.</p>
+
+      <div id="export-box">
+        <button id="btn-export">Przygotuj ZIP</button>
+        <button id="btn-share" class="primary" hidden>Udostępnij ZIP</button>
+        <a id="link-download" hidden>Pobierz ZIP</a>
+        <button id="btn-clear" class="danger">Usuń wszystkie</button>
+      </div>
+    </section>
+
+    <section id="view-scan" hidden>
+      <video id="video" playsinline muted></video>
+      <p>Skieruj aparat na kod kreskowy.</p>
+      <button id="btn-cancel-scan">Anuluj</button>
+    </section>
+
+    <section id="view-product" hidden>
+      <h2 id="product-ean"></h2>
+      <div id="slots"></div>
+      <button id="btn-next" class="primary big">Skanuj następny</button>
+      <button id="btn-back">Wróć do listy</button>
+      <button id="btn-delete" class="danger">Usuń produkt</button>
+    </section>
+  </main>
+
+  <input id="file" type="file" accept="image/*" capture="environment" hidden>
+
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" crossorigin="anonymous"></script>
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
